@@ -75,6 +75,11 @@ function sourceDetail(body: Payload): string {
   else if (city) where = `${city} city page`;
   else if (page === "/") where = "Home page";
   else if (page === "/contact") where = "Contact page";
+  // /calculators/facade-glazing -> "Facade glazing calculator" (its inputs and results are in the message)
+  else if (page.startsWith("/calculators/")) {
+    const tool = page.slice("/calculators/".length).replace(/-/g, " ");
+    where = `${tool.charAt(0).toUpperCase()}${tool.slice(1)} calculator`;
+  }
   else where = "Enquiry form";
   return `Fenza website · ${where}`;
 }

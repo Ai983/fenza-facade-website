@@ -6,6 +6,8 @@ import { imgUrl } from "@/lib/systems";
 interface PageHeroProps {
   /** image key (from /images) or a full path */
   image: string;
+  /** CSS object-position for the image, e.g. "50% 15%" to favour its top. Default: centred. */
+  focus?: string;
   eyebrow?: string;
   title: ReactNode;
   intro?: ReactNode;
@@ -16,6 +18,7 @@ interface PageHeroProps {
 
 export default function PageHero({
   image,
+  focus,
   eyebrow,
   title,
   intro,
@@ -32,6 +35,7 @@ export default function PageHero({
           alt=""
           aria-hidden
           className="h-full w-full object-cover animate-ken-burns"
+          style={focus ? { objectPosition: focus } : undefined}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/40" />
       </div>

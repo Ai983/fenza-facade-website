@@ -8,6 +8,11 @@ interface EnquiryFormProps {
   defaultSystem?: string;
   /** Carries the city for enquiries from a city page; becomes the lead's city in the CRM. */
   city?: string;
+  /** Extra lines sent with the enquiry (e.g. a calculator's inputs and results). They are
+   *  appended to the message because the lead email already shows the message in full. */
+  context?: string;
+  /** Lead-in shown above the submit button when context is attached. */
+  contextNote?: string;
   className?: string;
 }
 
@@ -23,6 +28,8 @@ const labelCls =
 export default function EnquiryForm({
   defaultSystem = "",
   city,
+  context,
+  contextNote,
   className,
 }: EnquiryFormProps) {
   const [status, setStatus] = useState<Status>("idle");
@@ -46,7 +53,9 @@ export default function EnquiryForm({
       phone: fd.get("phone"),
       system: defaultSystem || undefined,
       city,
-      message: fd.get("message"),
+      message: context
+        ? `${fd.get("message") ?? ""}\n\n${context}`
+        : fd.get("message"),
       submittedAt: new Date().toISOString(),
       page: typeof window !== "undefined" ? window.location.pathname : "",
       ...getAttribution(),
@@ -159,6 +168,10 @@ export default function EnquiryForm({
           placeholder="Tell us what you need for your project."
         />
       </div>
+
+      {context && contextNote && (
+        <p className="text-xs leading-relaxed text-muted">{contextNote}</p>
+      )}
 
       {status === "error" && (
         <p className="text-sm text-red-700">

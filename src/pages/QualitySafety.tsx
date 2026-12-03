@@ -42,7 +42,7 @@ export default function QualitySafety() {
       />
 
       <PageHero
-        image="cw-hero"
+        image="quality-hero"
         eyebrow="Assurance"
         title={
           <>

@@ -4,6 +4,7 @@ import { HelmetProvider } from "react-helmet-async";
 import App from "./App";
 import { preloadJournal } from "./pages/JournalRoute";
 import { preloadLocation } from "./pages/LocationRoute";
+import { preloadCalculator } from "./pages/CalculatorRoute";
 import { captureAttribution } from "./lib/attribution";
 import "./index.css";
 
@@ -29,6 +30,10 @@ async function start() {
     // Same for a city page (/locations/<city>); the /locations index is in the main script.
     if (window.location.pathname.startsWith("/locations/")) {
       await preloadLocation().catch(() => undefined);
+    }
+    // And a calculator (/calculators/<tool>); the /calculators hub is in the main script.
+    if (window.location.pathname.startsWith("/calculators/")) {
+      await preloadCalculator().catch(() => undefined);
     }
     hydrateRoot(root, tree);
   } else {

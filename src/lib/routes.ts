@@ -1,6 +1,7 @@
 import { SYSTEMS } from "./systems";
 import { JOURNAL, TOPICS, topicSlug } from "./journal";
 import { LOCATION_INDEX } from "./location-index";
+import { getCalculatorPaths } from "./calculator-index";
 
 /** Every crawlable route, single source for the router and the prerenderer. */
 // NOTE: every path here needs a matching <Route> in src/AppRoutes.tsx.
@@ -11,6 +12,7 @@ export const STATIC_ROUTES = [
   "/systems",
   "/system-selector",
   "/compare-systems",
+  "/calculators",
   "/sectors",
   "/projects",
   "/manufacturing",
@@ -41,6 +43,7 @@ export const getLocationPaths = (): string[] =>
 export const getAllRoutes = (): string[] => [
   ...STATIC_ROUTES,
   ...getSystemPaths(),
+  ...getCalculatorPaths(),
   ...getJournalPaths(),
   ...getJournalTopicPaths(),
   ...getLocationPaths(),

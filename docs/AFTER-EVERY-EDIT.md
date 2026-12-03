@@ -244,6 +244,37 @@ Options: `CRAWL_URL=https://fenzafacade.com npm run crawl` (a deployed site),
    `location-index.ts` if the city should be named in the site-wide copy.
 4. `npm run check`, then read the page at 390 px.
 
+## 6d. The facade calculators (`/calculators`)
+
+Three envelope-only tools (facade glazing, glass weight, cladding panels), added 2026-12-03.
+The idea came from another company's calculator hub; nothing was copied, and their MEP/interiors
+tools were left out on purpose (scope guardrail).
+
+- **Where things live:** `src/lib/calculator-index.ts` (light: names, blurbs, slugs; the hub, routes
+  and sitemap use it), `src/lib/calculators.ts` (page copy, FAQ, limits and the pure maths),
+  `src/components/FacadeCalculators.tsx` (the three tools and their drawings), `src/components/CalcUI.tsx`
+  (fields, results card, method/limits/enquiry layout), `src/pages/CalculatorPage.tsx`.
+- **Loaded on demand,** like the city pages: `pages/CalculatorRoute.tsx`, registered in
+  `entry-server.tsx` and preloaded in `main.tsx`. Never import `lib/calculators.ts` or the tools from the
+  main script (the hub imports only `calculator-index.ts`).
+- **Rules:** no prices or rates; every number a result depends on is typed in or shown as an editable
+  assumption with its basis; results are never gated; the working ("How it was worked out") is shown
+  with the visitor's numbers; the limits list says what is left out. The enquiry form appends the inputs
+  and results to the message (`EnquiryForm` `context` prop).
+- **Images (supplied by the company, 2026-12-03):** `calc-*-hero.webp` (page hero, 51-112 KB),
+  `calc-*-card.webp` (hub cards, 16-36 KB) and `og/calc-*.jpg` (1200x630). The hub loads only the light
+  cards, never the heroes. Keep heroes at about 110 KB or less and cards at about 35 KB or less: the glazing
+  photo's fine grid needed 1440 px width and WebP quality 55 to get there. The glazing source has a faint
+  mark in its bottom-right corner (visible in the hero and OG image); whether to crop it is the company's call.
+- The hub uses `calculators-hero.webp` (41 KB: the top of a sunlit cladding photo, cropped so the bottom is
+  never downloaded; `PageHero` `focus="50% 15%"` keeps the top in view) and `og/calculators.jpg`. Also on 2026-12-03, from the
+  same supplied set: Quality & Safety's hero is `quality-hero.webp` (was the borrowed `cw-hero`) and
+  Leadership's is `leadership-hero-v2.webp` (103 KB, a glazed facade bay). `leadership-hero.webp` stays: Projects and a city page use it.
+- **Adding a calculator:** an entry in `CALCULATOR_INDEX`, its details in `DETAILS` (calculators.ts),
+  its tool in `TOOLS` (CalculatorPage.tsx), a line in `public/llms.txt`. The route and sitemap follow.
+- **Needs engineering review:** glass density 2,500 kg/m³, PVB 1,070 kg/m³, the 1,220 × 2,440 mm sheet,
+  the 25 mm example return, and the ECBC 2017 40% prescriptive window-to-wall reference.
+
 ## 7. After deploying (Vercel builds from the GitHub `main` branch)
 
 - [ ] Vercel build finished green; open the deployment and click through.
@@ -265,6 +296,10 @@ a verified Google Business Profile (then fill `sameAs` in `organizationSchema` i
 buy links, or publish claims the company cannot back.
 
 ## 8. Known state and baselines (update this when it changes)
+
+**Baselines (2026-12-03):** main `index.js` 168 KB gzip by the audit's measure (it had drifted from
+159 to about 167 before the calculators; they add about 1 KB), plus `CalculatorPage.js` 11 KB gzip that ONLY
+`/calculators/<tool>` pages download. Pages now include `/calculators` and three calculator pages.
 
 **Baselines (2026-10-07):** 73 pages + 404 (74 prerendered): 13 systems, 65 glossary terms, the Testing
 page, a Journal of 28 articles (6-8 min reads, about 37,000 words), and 18 city pages plus the

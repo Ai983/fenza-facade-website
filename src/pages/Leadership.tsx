@@ -45,7 +45,7 @@ export default function Leadership() {
       />
 
       <PageHero
-        image="leadership-hero"
+        image="leadership-hero-v2"
         eyebrow="Facade Leadership"
         title={AUTHOR_NAME}
         intro="Director — Facade Projects · 25+ years in facade engineering, exterior architecture and advanced building-envelope systems."

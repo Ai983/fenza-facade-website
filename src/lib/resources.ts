@@ -50,6 +50,11 @@ export const RESOURCE_ENTRIES: ResourceEntry[] = [
     blurb: "Put any two system families side by side.",
   },
   {
+    title: "Facade calculators",
+    to: "/calculators",
+    blurb: "Glazed area, glass weight and cladding sheets, every step shown.",
+  },
+  {
     title: "Journal",
     to: "/journal",
     blurb: "Plain-language guides to facade systems and specification.",
