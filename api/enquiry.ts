@@ -31,7 +31,7 @@ const ERP_WEBHOOK_URL =
 
 const N8N_ENQUIRY_WEBHOOK =
   process.env.N8N_ENQUIRY_WEBHOOK ??
-  "https://primary-production-72e3f.up.railway.app/webhook/fenza-enquiry";
+  "https://n8n.hagerstone.com/webhook/fenza-enquiry";
 
 const WA_GATEWAY_URL =
   "https://wa-gateway-production-26c1.up.railway.app/maytapi/hagerstone/hagerstone-biz/sendMessage";
