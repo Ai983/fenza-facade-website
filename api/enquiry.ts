@@ -34,7 +34,7 @@ const N8N_ENQUIRY_WEBHOOK =
   "https://n8n.hagerstone.com/webhook/fenza-enquiry";
 
 const WA_GATEWAY_URL =
-  "https://wa-gateway-production-26c1.up.railway.app/maytapi/hagerstone/hagerstone-biz/sendMessage";
+  "https://wa.hagerstone.com/maytapi/hagerstone/hagerstone-biz/sendMessage";
 /** Manpreet, Sales Head (the sales line published on the site, src/lib/site.ts). */
 const WA_ALERT_TO = (process.env.WA_ALERT_TO || "918882910969")
   .split(",")
