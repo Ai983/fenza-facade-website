@@ -55,6 +55,11 @@ export const RESOURCE_ENTRIES: ResourceEntry[] = [
     blurb: "Glazed area, glass weight and cladding sheets, every step shown.",
   },
   {
+    title: "Request a quotation",
+    to: "/facade-quotation",
+    blurb: "Answer a few optional questions and send your facade quotation request to Fenza.",
+  },
+  {
     title: "Journal",
     to: "/journal",
     blurb: "Plain-language guides to facade systems and specification.",

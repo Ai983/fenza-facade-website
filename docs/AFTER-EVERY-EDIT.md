@@ -275,6 +275,29 @@ tools were left out on purpose (scope guardrail).
 - **Needs engineering review:** glass density 2,500 kg/m³, PVB 1,070 kg/m³, the 1,220 × 2,440 mm sheet,
   the 25 mm example return, and the ECBC 2017 40% prescriptive window-to-wall reference.
 
+## 6e. Request a facade quotation (`/facade-quotation`, internally "RFQ")
+
+Added 2026-12-22 as the 8th Resources entry ("Request a quotation"), after market research found no
+Indian or global supplier offering a free, open facade RFQ/brief builder. **Named for search:** Google
+India autocomplete shows buyers type "<product> quotation" (curtain wall / glazing / ACP cladding /
+aluminium window quotation), while "rfq …" searches want a downloadable "RFQ format" (wrong intent for a
+send-only page) and "facade quote" returns sayings. Keep "quotation" in the title, H1 and URL; "RFQ"
+appears only in the meta description and llms.txt. Rules set by the company:
+
+- **Send-only.** The assembled RFQ is never rendered, copied, printed or downloaded; it only goes to
+  Fenza (it could otherwise be reused to brief other suppliers). The page shows progress and hints only.
+  `EnquiryForm` gets `sendOnly`, so it never falls back to drafting an email with the RFQ in it.
+- **Nothing on the page may need checking by Fenza's design team.** Questions may ask the visitor for
+  design-team details (wind load, U-value, SHGC, glass, structure), but every option, unit and hint
+  comes from site data (`SYSTEMS`, `SECTORS`, `LOCATION_INDEX`, the Testing page, the glossary) or public
+  industry terms. Number fields start empty and are sanity-checked only: no targets, no recommendations.
+  Hints restate the Journal guide "What to send a facade manufacturer".
+- **No false claims:** no turnaround times, prices or promises beyond "we review and get in touch".
+- **Where things live:** `src/lib/rfq.ts` (sections, options, FAQ, `buildRfqText`), `src/pages/RfqBuilder.tsx`,
+  loaded on demand through `pages/RfqRoute.tsx` (registered in `entry-server.tsx`, preloaded in `main.tsx`).
+  Leads arrive in the CRM as "Fenza website · Quotation request" (`api/enquiry.ts`, checked before the city rule
+  because the RFQ also sends the visitor's city) with the full RFQ in the notes.
+
 ## 7. After deploying (Vercel builds from the GitHub `main` branch)
 
 - [ ] Vercel build finished green; open the deployment and click through.

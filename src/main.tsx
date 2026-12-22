@@ -5,6 +5,7 @@ import App from "./App";
 import { preloadJournal } from "./pages/JournalRoute";
 import { preloadLocation } from "./pages/LocationRoute";
 import { preloadCalculator } from "./pages/CalculatorRoute";
+import { preloadRfq } from "./pages/RfqRoute";
 import { captureAttribution } from "./lib/attribution";
 import "./index.css";
 
@@ -34,6 +35,10 @@ async function start() {
     // And a calculator (/calculators/<tool>); the /calculators hub is in the main script.
     if (window.location.pathname.startsWith("/calculators/")) {
       await preloadCalculator().catch(() => undefined);
+    }
+    // And the facade quotation request.
+    if (window.location.pathname === "/facade-quotation") {
+      await preloadRfq().catch(() => undefined);
     }
     hydrateRoot(root, tree);
   } else {

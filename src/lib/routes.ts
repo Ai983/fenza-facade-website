@@ -13,6 +13,7 @@ export const STATIC_ROUTES = [
   "/system-selector",
   "/compare-systems",
   "/calculators",
+  "/facade-quotation",
   "/sectors",
   "/projects",
   "/manufacturing",

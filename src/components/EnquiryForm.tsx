@@ -13,6 +13,14 @@ interface EnquiryFormProps {
   context?: string;
   /** Lead-in shown above the submit button when context is attached. */
   contextNote?: string;
+  /** false: the free-text box may be left empty (the quotation request already holds the details). */
+  messageRequired?: boolean;
+  messageLabel?: string;
+  messagePlaceholder?: string;
+  submitLabel?: string;
+  /** Never fall back to drafting an email: the context may only be sent to Fenza (quotation request).
+   *  Without an endpoint (local dev) the form shows its error message instead. */
+  sendOnly?: boolean;
   className?: string;
 }
 
@@ -30,6 +38,11 @@ export default function EnquiryForm({
   city,
   context,
   contextNote,
+  messageRequired = true,
+  messageLabel = "Your requirements",
+  messagePlaceholder = "Tell us what you need for your project.",
+  submitLabel = "Send enquiry",
+  sendOnly = false,
   className,
 }: EnquiryFormProps) {
   const [status, setStatus] = useState<Status>("idle");
@@ -54,7 +67,7 @@ export default function EnquiryForm({
       system: defaultSystem || undefined,
       city,
       message: context
-        ? `${fd.get("message") ?? ""}\n\n${context}`
+        ? [String(fd.get("message") ?? "").trim(), context].filter(Boolean).join("\n\n")
         : fd.get("message"),
       submittedAt: new Date().toISOString(),
       page: typeof window !== "undefined" ? window.location.pathname : "",
@@ -72,6 +85,8 @@ export default function EnquiryForm({
         if (!res.ok) throw new Error(`Request failed: ${res.status}`);
         setStatus("sent");
         form.reset();
+      } else if (sendOnly) {
+        throw new Error("No enquiry endpoint here (local build)");
       } else {
         // Graceful fallback until the enquiry webhook is wired (PRD §9).
         // Draft a prefilled email in the visitor's own mail client — a real,
@@ -157,15 +172,15 @@ export default function EnquiryForm({
 
       <div>
         <label className={labelCls} htmlFor="message">
-          Your requirements
+          {messageLabel}
         </label>
         <textarea
           id="message"
           name="message"
-          required
+          required={messageRequired}
           rows={4}
           className={clsx(field, "resize-y")}
-          placeholder="Tell us what you need for your project."
+          placeholder={messagePlaceholder}
         />
       </div>
 
@@ -190,7 +205,7 @@ export default function EnquiryForm({
         disabled={status === "sending"}
         className="btn-gold mt-2 w-full disabled:opacity-60"
       >
-        {status === "sending" ? "Sending…" : "Send enquiry"}
+        {status === "sending" ? "Sending…" : submitLabel}
       </button>
 
       <p className="text-xs leading-relaxed text-muted/80">

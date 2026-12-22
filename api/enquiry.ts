@@ -71,6 +71,8 @@ function sourceDetail(body: Payload): string {
   const page = str(body, "page") ?? "";
   let where: string;
   if (body.intent === "catalogue-download") where = "Catalogue download";
+  // Before system/city: the quotation request also sends the city, but it is not a city-page lead.
+  else if (page === "/facade-quotation") where = "Quotation request";
   else if (system) where = `${system} page`;
   else if (city) where = `${city} city page`;
   else if (page === "/") where = "Home page";

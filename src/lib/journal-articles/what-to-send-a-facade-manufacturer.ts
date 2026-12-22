@@ -91,7 +91,7 @@ const article: Article = {
     { t: "h2", x: "If you do not have everything yet" },
     {
       t: "p",
-      x: "Send what you have and say what is undecided. A partial package is still enough for a first scope and a budget range, and it is better to find an open question now than during the mock-up. The more precise you can be about glass, finish and performance, the tighter the first offer will be. Flag your assumptions clearly. For example: wind load not yet set, glass not yet selected, tender drawings expected in six weeks.",
+      x: "Send what you have and say what is undecided. A partial package is still enough for a first scope and a budget range, and it is better to find an open question now than during the mock-up. The more precise you can be about glass, finish and performance, the tighter the first offer will be. Flag your assumptions clearly. For example: wind load not yet set, glass not yet selected, tender drawings expected in six weeks. You can also {{/facade-quotation|request a facade quotation}} online: the form walks through these points and sends your answers to us.",
     },
     { t: "h2", x: "What you get back" },
     {

@@ -53,6 +53,11 @@ export default function Contact() {
             <div className="rounded-xl border border-cream/10 bg-cream/[0.03] p-6 md:p-8">
               <EnquiryForm />
             </div>
+            <p className="mt-5 text-sm leading-relaxed text-cream/55">
+              Planning a full facade package?{" "}
+              <Link to="/facade-quotation" className="text-gold hover:text-gold-soft">Request a facade quotation</Link>:
+              the form walks you through systems, drawings, performance, glass and programme.
+            </p>
           </div>
 
           {/* Info */}

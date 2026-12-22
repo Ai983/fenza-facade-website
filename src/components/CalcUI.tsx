@@ -1,4 +1,5 @@
 import { useMemo, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import clsx from "clsx";
 import Reveal from "@/components/Reveal";
 import EnquiryForm from "@/components/EnquiryForm";
@@ -312,6 +313,11 @@ export function CalcLayout({
             <p className="mt-6 max-w-md text-pretty leading-relaxed text-cream/70">
               Send us the drawings or a short brief. Your calculator inputs and results go with
               your message, so we start from where you are.
+            </p>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-cream/55">
+              Have more to tell us?{" "}
+              <Link to="/facade-quotation" className="text-gold hover:text-gold-soft">Request a facade quotation</Link>:
+              it covers systems, drawings, performance, glass and programme.
             </p>
           </div>
           <div className="lg:col-span-7">
