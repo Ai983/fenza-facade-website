@@ -17,6 +17,8 @@ nothing may use slot `e331-2` until it is.
 - `/journal/choosing-a-facade-contractor-in-india`: `contractor-hero` = `j-quote-1`,
   `contractor-1` = `j-stick-1`, `contractor-2` = `j-joints-1`, card
   `j-choosing-a-facade-contractor-in-india.webp` (crop of `j-quote-1`).
+- These three articles now use `-v2` photos and cards (see `src/lib/journal-images.json`); the old
+  card crops named above were deleted on 2026-12-22 as unused.
 
 ## ACP vs. solid aluminium cladding: which one?
 `/journal/acp-vs-solid-aluminium-cladding`
