@@ -58,8 +58,8 @@
   "e331-hero": {
     "file": "j-e331-hero",
     "alt": "Rain droplets on a window pane with a pale building softly blurred behind",
-    "w": 2000,
-    "h": 1500,
+    "w": 1600,
+    "h": 1200,
     "source": "https://unsplash.com/photos/droplets-on-windshield-tXZTdTmC51o"
   },
   "e331-card": {
@@ -366,8 +366,8 @@
   "finish-hero": {
     "file": "j-finish-hero-v2",
     "alt": "Copper-toned anodised cladding on rounded balconies against a teal sky",
-    "w": 2000,
-    "h": 1333,
+    "w": 1800,
+    "h": 1200,
     "source": "https://unsplash.com/photos/a-very-tall-building-with-many-balconies-on-it-hK-jdvutWoU"
   },
   "finish-card": {
@@ -471,8 +471,8 @@
   "contractor-hero": {
     "file": "j-contractor-hero-v2",
     "alt": "Multi-storey building under construction glowing at night",
-    "w": 2000,
-    "h": 1333,
+    "w": 1800,
+    "h": 1200,
     "source": "https://unsplash.com/photos/a-large-building-with-a-crane-on-top-of-it-6ZshT5udWxs"
   },
   "contractor-1": {
@@ -499,8 +499,8 @@
   "acoustic-hero": {
     "file": "j-acoustic-hero",
     "alt": "Residential building glowing in warm evening light beside a road",
-    "w": 2000,
-    "h": 1333,
+    "w": 1800,
+    "h": 1200,
     "source": "https://unsplash.com/photos/modern-apartment-building-bathed-in-warm-sunset-light-4klaqVDV_eY"
   },
   "acoustic-card": {
@@ -520,8 +520,8 @@
   "condens-hero": {
     "file": "j-condens-hero",
     "alt": "Warm light behind a glass pane beaded with condensation",
-    "w": 2000,
-    "h": 1333,
+    "w": 1600,
+    "h": 1066,
     "source": "https://unsplash.com/photos/a-close-up-of-a-window-with-rain-drops-on-it-RQcdF00-iIg"
   },
   "condens-card": {
@@ -1192,8 +1192,8 @@
   "uval-hero": {
     "file": "j-uval-hero",
     "alt": "Dark-framed window looking onto a snowy garden",
-    "w": 2000,
-    "h": 1333,
+    "w": 1600,
+    "h": 1066,
     "source": "https://unsplash.com/photos/white-and-black-tree-covered-with-snow-DQEZzyCSNaI"
   },
   "uval-card": {
@@ -1276,8 +1276,8 @@
   "balcony-hero": {
     "file": "j-balcony-hero",
     "alt": "Curved apartment balconies with glass balustrades",
-    "w": 2000,
-    "h": 1333,
+    "w": 1600,
+    "h": 1066,
     "source": "https://unsplash.com/photos/a-very-tall-building-with-lots-of-windows-iwJKvese3bE"
   },
   "balcony-card": {
@@ -1381,8 +1381,8 @@
   "refurb-hero": {
     "file": "j-refurb-hero",
     "alt": "Older building beside a new blue glass extension",
-    "w": 2000,
-    "h": 1333,
+    "w": 1600,
+    "h": 1066,
     "source": "https://unsplash.com/photos/old-weathered-building-next-to-modern-glass-facade-vnRpcr6PPtE"
   },
   "refurb-card": {
@@ -1402,8 +1402,8 @@
   "carbon-hero": {
     "file": "j-carbon-hero",
     "alt": "Green-tinted glass facade sweeping into a point",
-    "w": 2000,
-    "h": 1333,
+    "w": 1600,
+    "h": 1066,
     "source": "https://unsplash.com/photos/green-and-gray-high-rise-building-VDoLq_k9sPo"
   },
   "carbon-card": {
@@ -1486,8 +1486,8 @@
   "mesh-hero": {
     "file": "j-mesh-hero",
     "alt": "Fine window mesh with apartment blocks and trees beyond",
-    "w": 2000,
-    "h": 1333,
+    "w": 1600,
+    "h": 1066,
     "source": "https://unsplash.com/photos/a-building-with-a-tree-in-the-front-wz2sKCxFpU0"
   },
   "mesh-card": {
@@ -1717,8 +1717,8 @@
   "hospital-hero": {
     "file": "j-hospital-hero",
     "alt": "Brick and glass healthcare building glowing at sunset",
-    "w": 2000,
-    "h": 1333,
+    "w": 1600,
+    "h": 1066,
     "source": "https://unsplash.com/photos/modern-brick-building-with-large-glass-windows-at-dusk-GBlrhQ2l1MM"
   },
   "hospital-card": {
@@ -1738,8 +1738,8 @@
   "hotel-hero": {
     "file": "j-hotel-hero",
     "alt": "Hotel terraces lit at dusk above a pool and garden",
-    "w": 2000,
-    "h": 1333,
+    "w": 1800,
+    "h": 1200,
     "source": "https://unsplash.com/photos/luxurious-hotel-building-and-pool-area-illuminated-at-night-4Y7DTHX1ins"
   },
   "hotel-card": {
@@ -1801,8 +1801,8 @@
   "handover-hero": {
     "file": "j-handover-hero",
     "alt": "Glazed building lit warm at dusk",
-    "w": 2000,
-    "h": 1333,
+    "w": 1600,
+    "h": 1066,
     "source": "https://unsplash.com/photos/modern-glass-office-building-at-night-85Fhqwjo2xU"
   },
   "handover-card": {
