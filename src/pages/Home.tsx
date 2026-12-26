@@ -24,23 +24,8 @@ import {
   buildSystemSchema,
   AUTHOR_NAME,
 } from "@/lib/seo";
+import { HOME_FAQS } from "@/lib/page-faqs";
 
-const HOME_FAQS = [
-  {
-    question: "What does Fenza Facade Engineering make?",
-    answer:
-      "Fenza is a dedicated building-envelope manufacturer. We design, fabricate and install curtain wall, structural glazing, spider glazing, aluminium windows and doors, cladding, rain-screen facades, louvers, railings, skylights and pergolas — thirteen system families in all.",
-  },
-  {
-    question: "Where does Fenza Facade Engineering work?",
-    answer: `Fenza takes on facade projects across India, including ${SERVED_SENTENCE}. Every facade is engineered and fabricated on Fenza's own aluminium line in Gurugram, Haryana.`,
-  },
-  {
-    question: "Which facade standards does Fenza work to?",
-    answer:
-      "Fenza's systems are designed and tested against reference standards including IS 1948 and, as specified per project, ASTM E283, E330 and E331 and EN 12207, 12208 and 12210 for air, water and structural performance.",
-  },
-];
 
 function HomeHero() {
   const ref = useRef<HTMLDivElement>(null);

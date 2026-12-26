@@ -8,6 +8,7 @@ import EnquiryForm from "@/components/EnquiryForm";
 import AnatomyExplorer from "@/components/AnatomyExplorer";
 import NotFound from "./NotFound";
 import SystemGuides from "@/components/SystemGuides";
+import { pairPath, pairsFor } from "@/lib/compare-pairs";
 import { SYSTEMS, getSystem, imgUrl, ogUrl, INDICATIVE_NOTE } from "@/lib/systems";
 import {
   buildBreadcrumb,
@@ -226,6 +227,19 @@ export default function SystemFamily() {
               </Reveal>
             ))}
           </div>
+          {pairsFor(system.slug).length > 0 && (
+            <p className="mt-10 text-sm text-cream/60">
+              Compare side by side:{" "}
+              {pairsFor(system.slug).map((p, i) => (
+                <span key={pairPath(p)}>
+                  {i > 0 && " · "}
+                  <Link to={pairPath(p)} className="text-gold hover:text-gold-soft">
+                    {p.title}
+                  </Link>
+                </span>
+              ))}
+            </p>
+          )}
         </div>
       </section>
 

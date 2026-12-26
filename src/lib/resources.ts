@@ -52,7 +52,7 @@ export const RESOURCE_ENTRIES: ResourceEntry[] = [
   {
     title: "Facade calculators",
     to: "/calculators",
-    blurb: "Glazed area, glass weight and cladding sheets, every step shown.",
+    blurb: "Glazing, glass weight, cladding, sealant and unit conversions, every step shown.",
   },
   {
     title: "Request a quotation",

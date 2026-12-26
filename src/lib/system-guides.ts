@@ -41,6 +41,33 @@ export const SYSTEM_GUIDES: Record<string, { total: number; items: SystemGuide[]
         "alt": "Window handle with a blurred city beyond",
         "w": 720,
         "h": 480
+      },
+      {
+        "slug": "aluminium-extrusion-tolerances-explained",
+        "title": "Aluminium extrusion tolerances: what they mean for a facade",
+        "topic": "Elements",
+        "image": "/images/j-aluminium-extrusion-tolerances-explained.webp",
+        "alt": "Fine parallel metal ribs in raking light",
+        "w": 720,
+        "h": 480
+      },
+      {
+        "slug": "window-drainage-and-weep-holes",
+        "title": "Window drainage and weep holes: where rain goes",
+        "topic": "Windows & doors",
+        "image": "/images/j-window-drainage-and-weep-holes.webp",
+        "alt": "Timber-lined window opening with a pale sky beyond",
+        "w": 720,
+        "h": 480
+      },
+      {
+        "slug": "casement-or-sliding-windows",
+        "title": "Casement or sliding windows: how to choose",
+        "topic": "Windows & doors",
+        "image": "/images/j-casement-or-sliding-windows.webp",
+        "alt": "Awning window opening outward from a concrete facade",
+        "w": 720,
+        "h": 480
       }
     ] },
   "cladding": { total: 22, items: [
@@ -68,6 +95,33 @@ export const SYSTEM_GUIDES: Record<string, { total: number; items: SystemGuide[]
         "topic": "Finishes",
         "image": "/images/j-matching-aluminium-colour-across-batches.webp",
         "alt": "Bronze-toned metal fins catching evening light on a facade",
+        "w": 720,
+        "h": 480
+      },
+      {
+        "slug": "corrosion-and-coastal-exposure-for-aluminium-facades",
+        "title": "Corrosion and coastal exposure: protecting aluminium facades",
+        "topic": "Finishes",
+        "image": "/images/j-corrosion-and-coastal-exposure-for-aluminium-facades.webp",
+        "alt": "Apartment building beside the sea in soft morning light",
+        "w": 720,
+        "h": 480
+      },
+      {
+        "slug": "stone-gfrc-or-metal-cladding",
+        "title": "Stone, GFRC or metal cladding: how to compare",
+        "topic": "Cladding",
+        "image": "/images/j-stone-gfrc-or-metal-cladding.webp",
+        "alt": "Stone-clad building with a stepped roofline",
+        "w": 720,
+        "h": 480
+      },
+      {
+        "slug": "facade-lighting-without-leaks",
+        "title": "Facade lighting without leaks: integrating fittings and cables",
+        "topic": "Elements",
+        "image": "/images/j-facade-lighting-without-leaks.webp",
+        "alt": "Gold edge lighting tracing stepped balconies at night",
         "w": 720,
         "h": 480
       }
@@ -99,6 +153,33 @@ export const SYSTEM_GUIDES: Record<string, { total: number; items: SystemGuide[]
         "alt": "Pale concrete building with a green planted edge",
         "w": 720,
         "h": 480
+      },
+      {
+        "slug": "firestopping-at-curtain-wall-slab-edges",
+        "title": "Firestopping at curtain wall slab edges: the gap that matters",
+        "topic": "Elements",
+        "image": "/images/j-firestopping-at-curtain-wall-slab-edges.webp",
+        "alt": "Blue glass facade meeting a clean corner under a clear sky",
+        "w": 720,
+        "h": 480
+      },
+      {
+        "slug": "facade-installation-sequence-on-site",
+        "title": "Facade installation sequence on site: what happens in what order",
+        "topic": "Enquiries",
+        "image": "/images/j-facade-installation-sequence-on-site.webp",
+        "alt": "Crane reflected in the glass of a rising facade",
+        "w": 720,
+        "h": 480
+      },
+      {
+        "slug": "double-skin-facades-explained",
+        "title": "Double-skin facades explained",
+        "topic": "Curtain wall",
+        "image": "/images/j-double-skin-facades-explained.webp",
+        "alt": "Layered glass panels held on bolted fixings",
+        "w": 720,
+        "h": 480
       }
     ] },
   "frameless-glass-doors": { total: 4, items: [
@@ -128,6 +209,15 @@ export const SYSTEM_GUIDES: Record<string, { total: number; items: SystemGuide[]
         "alt": "Frosted glass panels softly blurring the light behind",
         "w": 720,
         "h": 480
+      },
+      {
+        "slug": "choosing-facade-glass",
+        "title": "Choosing facade glass: toughened, laminated and double-glazed units",
+        "topic": "Glazing",
+        "image": "/images/j-choosing-facade-glass.webp",
+        "alt": "Looking up glass towers with clouds reflected in every pane",
+        "w": 720,
+        "h": 480
       }
     ] },
   "louvers": { total: 6, items: [
@@ -155,6 +245,33 @@ export const SYSTEM_GUIDES: Record<string, { total: number; items: SystemGuide[]
         "topic": "Elements",
         "image": "/images/j-facade-lighting-without-leaks.webp",
         "alt": "Gold edge lighting tracing stepped balconies at night",
+        "w": 720,
+        "h": 480
+      },
+      {
+        "slug": "perforated-metal-screens-on-facades",
+        "title": "Perforated metal screens on facades: shade, privacy and airflow",
+        "topic": "Cladding",
+        "image": "/images/j-perforated-metal-screens-on-facades.webp",
+        "alt": "Perforated gold-toned facade with a lace-like canopy",
+        "w": 720,
+        "h": 480
+      },
+      {
+        "slug": "solar-control-glass-and-shading",
+        "title": "Solar-control glass and shading: choosing both together",
+        "topic": "Glazing",
+        "image": "/images/j-solar-control-glass-and-shading.webp",
+        "alt": "Sunlit white shading panels against blue sky",
+        "w": 720,
+        "h": 480
+      },
+      {
+        "slug": "facades-for-indian-climates",
+        "title": "Facades for India's climates: what changes from Delhi to Bengaluru",
+        "topic": "Performance",
+        "image": "/images/j-facades-for-indian-climates-v2.webp",
+        "alt": "Low sun flaring across a balconied brick and glass facade",
         "w": 720,
         "h": 480
       }
@@ -226,6 +343,33 @@ export const SYSTEM_GUIDES: Record<string, { total: number; items: SystemGuide[]
         "alt": "Stone-clad building with a stepped roofline",
         "w": 720,
         "h": 480
+      },
+      {
+        "slug": "sealants-and-gaskets-in-facades",
+        "title": "Sealants and gaskets in facades: what each one does",
+        "topic": "Elements",
+        "image": "/images/j-sealants-and-gaskets-in-facades.webp",
+        "alt": "Window set in a sunlit brick wall",
+        "w": 720,
+        "h": 480
+      },
+      {
+        "slug": "terracotta-hpl-or-acp-cladding",
+        "title": "Terracotta, HPL or ACP cladding: choosing a facade skin",
+        "topic": "Cladding",
+        "image": "/images/j-terracotta-hpl-or-acp-cladding.webp",
+        "alt": "Sweeping terracotta-toned cladding against the sky",
+        "w": 720,
+        "h": 480
+      },
+      {
+        "slug": "acp-vs-solid-aluminium-cladding",
+        "title": "ACP vs. solid aluminium cladding: which one?",
+        "topic": "Cladding",
+        "image": "/images/j-acp-vs-solid-aluminium-cladding.webp",
+        "alt": "Folded metal cladding panels in grey and warm copper tones",
+        "w": 720,
+        "h": 480
       }
     ] },
   "skylights": { total: 3, items: [
@@ -284,6 +428,15 @@ export const SYSTEM_GUIDES: Record<string, { total: number; items: SystemGuide[]
         "alt": "Curved apartment balconies with glass balustrades",
         "w": 720,
         "h": 480
+      },
+      {
+        "slug": "aluminium-windows-for-villas-and-low-rise-homes",
+        "title": "Aluminium windows for villas and low-rise homes: what to ask",
+        "topic": "Windows & doors",
+        "image": "/images/j-aluminium-windows-for-villas-and-low-rise-homes.webp",
+        "alt": "Modern villa glowing at dusk behind large glass sliding doors",
+        "w": 720,
+        "h": 480
       }
     ] },
   "sliding-windows-doors": { total: 14, items: [
@@ -311,6 +464,33 @@ export const SYSTEM_GUIDES: Record<string, { total: number; items: SystemGuide[]
         "topic": "Windows & doors",
         "image": "/images/j-aluminium-or-upvc-windows.webp",
         "alt": "Slim white window frame set in a pale wall at dusk",
+        "w": 720,
+        "h": 480
+      },
+      {
+        "slug": "insect-screens-and-mesh-on-aluminium-windows",
+        "title": "Insect screens and mesh on aluminium windows",
+        "topic": "Windows & doors",
+        "image": "/images/j-insect-screens-and-mesh-on-aluminium-windows.webp",
+        "alt": "Fine window mesh with apartment blocks and trees beyond",
+        "w": 720,
+        "h": 480
+      },
+      {
+        "slug": "window-hardware-handles-hinges-and-locks",
+        "title": "Window hardware: handles, hinges and locks that last",
+        "topic": "Windows & doors",
+        "image": "/images/j-window-hardware-handles-hinges-and-locks.webp",
+        "alt": "Window handle with a blurred city beyond",
+        "w": 720,
+        "h": 480
+      },
+      {
+        "slug": "aluminium-extrusion-tolerances-explained",
+        "title": "Aluminium extrusion tolerances: what they mean for a facade",
+        "topic": "Elements",
+        "image": "/images/j-aluminium-extrusion-tolerances-explained.webp",
+        "alt": "Fine parallel metal ribs in raking light",
         "w": 720,
         "h": 480
       }
@@ -369,6 +549,33 @@ export const SYSTEM_GUIDES: Record<string, { total: number; items: SystemGuide[]
         "topic": "Glazing",
         "image": "/images/j-structural-glazing-explained-v2.webp",
         "alt": "Glass pavilion glowing warm at dusk behind a nearly frameless glass wall",
+        "w": 720,
+        "h": 480
+      },
+      {
+        "slug": "facades-and-earthquake-movement",
+        "title": "Facades and earthquake movement: how glass and frames cope",
+        "topic": "Performance",
+        "image": "/images/j-facades-and-earthquake-movement.webp",
+        "alt": "Glass tower rising into low cloud",
+        "w": 720,
+        "h": 480
+      },
+      {
+        "slug": "spandrel-panels-and-shadow-boxes-in-curtain-wall",
+        "title": "Spandrel panels and shadow boxes in curtain wall",
+        "topic": "Curtain wall",
+        "image": "/images/j-spandrel-panels-and-shadow-boxes-in-curtain-wall.webp",
+        "alt": "Blue glass facade meeting a sharp corner under a pale sky",
+        "w": 720,
+        "h": 480
+      },
+      {
+        "slug": "glass-on-site-handling-storage-and-protection",
+        "title": "Glass on site: handling, storage and protection",
+        "topic": "Enquiries",
+        "image": "/images/j-glass-on-site-handling-storage-and-protection.webp",
+        "alt": "Glass shelves held on polished point fixings",
         "w": 720,
         "h": 480
       }

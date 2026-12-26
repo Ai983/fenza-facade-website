@@ -4,6 +4,8 @@ import Seo from "@/components/Seo";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
 import { buildBreadcrumb, buildFaqSchema } from "@/lib/seo";
+import { EXTERNAL } from "@/lib/references";
+import { TESTING_FAQS } from "@/lib/page-faqs";
 
 // Guardrails (docs/AFTER-EVERY-EDIT.md, section 3): this page explains what each test MEASURES.
 // It never says Fenza has passed a test, and it states no pressures or pass criteria: those are
@@ -152,38 +154,11 @@ const TESTS = [
 ] as const;
 
 const STANDARDS_TABLE = [
-  { q: "Air leakage", astm: "ASTM E283", en: "EN 12207" },
-  { q: "Water penetration", astm: "ASTM E331", en: "EN 12208" },
-  { q: "Structural and wind load", astm: "ASTM E330", en: "EN 12210" },
+  { q: "Air leakage", astm: "ASTM E283", url: EXTERNAL.astmE283, en: "EN 12207" },
+  { q: "Water penetration", astm: "ASTM E331", url: EXTERNAL.astmE331, en: "EN 12208" },
+  { q: "Structural and wind load", astm: "ASTM E330", url: EXTERNAL.astmE330, en: "EN 12210" },
 ];
 
-const FAQS = [
-  {
-    question: "What is a facade mock-up?",
-    answer:
-      "A full-size sample of a representative part of the facade, built from the approved shop drawings with the real profiles, glass, gaskets, sealants and fixings. A performance mock-up is tested in a laboratory; a visual mock-up is used to agree how the facade will look.",
-  },
-  {
-    question: "In what order are the tests done?",
-    answer:
-      "Usually air leakage first, then water penetration, then the structural test. Many specifications repeat the air and water tests after the structural load, to confirm that nothing opened up. The project specification sets the order and the pressures.",
-  },
-  {
-    question: "Who carries out the tests?",
-    answer:
-      "Usually an independent test laboratory, with the facade consultant and the client's team witnessing and approving the result before production, as the project specification requires.",
-  },
-  {
-    question: "Does passing the tests mean a facade will never leak?",
-    answer:
-      "No. The tests check a sample, at set pressures, at one point in time. Site workmanship, building movement and ageing of seals are separate questions, which is why specifications often add on-site and long-term checks.",
-  },
-  {
-    question: "Are test reports available for Fenza systems?",
-    answer:
-      "Test reports are issued by the testing laboratory against the approved project mock-up. Fenza Facade Engineering is newly established, so please ask us about the status of reports for a particular system rather than assuming they exist.",
-  },
-];
 
 export default function Testing() {
   return (
@@ -199,7 +174,7 @@ export default function Testing() {
             { name: "Resources", path: "/resources" },
             { name: "How facades are tested", path: "/testing" },
           ]),
-          buildFaqSchema(FAQS),
+          buildFaqSchema(TESTING_FAQS),
         ]}
       />
 
@@ -397,7 +372,11 @@ export default function Testing() {
                       <th scope="row" className="py-4 pr-4 font-display text-lg font-medium text-cream">
                         {r.q}
                       </th>
-                      <td className="py-4 pr-4 text-cream/75">{r.astm}</td>
+                      <td className="py-4 pr-4 text-cream/75">
+                        <a href={r.url} target="_blank" rel="noopener noreferrer" className="underline decoration-cream/25 underline-offset-4 transition-colors hover:text-gold">
+                          {r.astm} ↗
+                        </a>
+                      </td>
                       <td className="py-4 text-cream/75">{r.en}</td>
                     </tr>
                   ))}
@@ -405,7 +384,10 @@ export default function Testing() {
               </table>
             </Reveal>
             <p className="mt-6 max-w-2xl text-sm leading-relaxed text-cream/60">
-              Indian projects also refer to IS 1948, the Bureau of Indian Standards
+              Indian projects also refer to IS 1948, the{" "}
+              <a href={EXTERNAL.bis} target="_blank" rel="noopener noreferrer" className="text-gold hover:text-gold-soft">
+                Bureau of Indian Standards
+              </a>{" "}
               specification for aluminium doors, windows and ventilators. Which
               standards apply, in which edition and at what pressures, is set per
               project by the specification and the facade consultant.
@@ -465,7 +447,7 @@ export default function Testing() {
           </div>
           <div className="lg:col-span-8">
             <dl className="divide-y divide-cream/10">
-              {FAQS.map((f, i) => (
+              {TESTING_FAQS.map((f, i) => (
                 <Reveal key={f.question} delay={i * 50}>
                   <div className="py-6 first:pt-0">
                     <dt className="font-display text-xl text-cream">{f.question}</dt>

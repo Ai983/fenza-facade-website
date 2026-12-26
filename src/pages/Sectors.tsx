@@ -5,19 +5,8 @@ import PageHero from "@/components/PageHero";
 import { SECTORS, SECTORS_NOTE } from "@/lib/sectors";
 import { getSystem, imgUrl } from "@/lib/systems";
 import { buildBreadcrumb, buildFaqSchema } from "@/lib/seo";
+import { SECTORS_FAQS } from "@/lib/page-faqs";
 
-const FAQS = [
-  {
-    question: "Which building types does Fenza Facade Engineering make facades for?",
-    answer:
-      "Fenza Facade Engineering builds envelopes across eight building types: commercial towers, corporate offices and IT parks, residential high-rise, hospitality and serviced apartments, retail and mixed-use, institutional and healthcare, aviation and public infrastructure, and industrial and factory buildings. The same thirteen system families serve all eight.",
-  },
-  {
-    question: "Does Fenza work on aviation and public infrastructure projects?",
-    answer:
-      "Aviation and public infrastructure is within the applications of the Fenza system range — large-span cladding, skylights and glazing. Aviation experience in the record, including Rajiv Gandhi International Airport, is the career record of Akhilesh Kumar Singh, Director — Facade Projects, rather than a completed Fenza project.",
-  },
-];
 
 export default function Sectors() {
   const itemList = {
@@ -45,7 +34,7 @@ export default function Sectors() {
             { name: "Sectors", path: "/sectors" },
           ]),
           itemList,
-          buildFaqSchema(FAQS),
+          buildFaqSchema(SECTORS_FAQS),
         ]}
       />
 

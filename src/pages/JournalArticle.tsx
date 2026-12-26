@@ -7,6 +7,7 @@ import JournalText from "@/components/JournalText";
 import NotFound from "./NotFound";
 import { buildArticleSchema, buildBreadcrumb, buildFaqSchema } from "@/lib/seo";
 import { articleCredits, getArticle, readingMinutes, relatedArticles, type Block } from "@/lib/journal";
+import { standardRefsIn, toolsFor } from "@/lib/references";
 import { journalImage, journalSrc } from "@/lib/journal-images";
 import { GLOSSARY } from "@/lib/glossary";
 import { getSystem, imgUrl } from "@/lib/systems";
@@ -153,6 +154,8 @@ export default function JournalArticle() {
   const related = relatedArticles(a.slug, 3);
   const systems = a.systems.map((s) => getSystem(s)).filter((s): s is NonNullable<typeof s> => !!s);
   const terms = a.terms.filter((t) => TERM.has(t));
+  const tools = toolsFor(a.slug, a.systems);
+  const refs = standardRefsIn(JSON.stringify(a.body));
   const credits = articleCredits(a);
   const hero = journalImage(a.hero);
 
@@ -254,7 +257,7 @@ export default function JournalArticle() {
         </section>
       )}
 
-      {(systems.length > 0 || terms.length > 0) && (
+      {(systems.length > 0 || terms.length > 0 || tools.length > 0 || refs.length > 0) && (
         <section className="border-t border-cream/10 bg-ink py-14">
           <div className="container-content">
             <div className="mx-auto grid max-w-[44rem] gap-10 sm:grid-cols-2">
@@ -287,6 +290,39 @@ export default function JournalArticle() {
                         >
                           {TERM.get(t)}
                         </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {tools.length > 0 && (
+                <div>
+                  <h2 className="eyebrow">Tools for this topic</h2>
+                  <ul className="mt-4 space-y-2">
+                    {tools.map((t) => (
+                      <li key={t.to}>
+                        <Link to={t.to} className="tap-safe inline-block text-cream/80 transition-colors hover:text-gold">
+                          {t.label} →
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {refs.length > 0 && (
+                <div>
+                  <h2 className="eyebrow">Standards mentioned in this guide</h2>
+                  <ul className="mt-4 space-y-2">
+                    {refs.map((r) => (
+                      <li key={r.url}>
+                        <a
+                          href={r.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="tap-safe inline-block text-sm text-cream/70 transition-colors hover:text-gold"
+                        >
+                          {r.label} ↗
+                        </a>
                       </li>
                     ))}
                   </ul>

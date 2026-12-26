@@ -32,6 +32,7 @@ export default function Navbar() {
   const { pathname, hash } = useLocation();
   const inResources =
     pathname === "/resources" ||
+    pathname === "/faq" ||
     RESOURCE_ENTRIES.some((e) => e.to.split("#")[0] === pathname);
 
   useEffect(() => {
@@ -249,6 +250,13 @@ export default function Navbar() {
               className="btn-outline mt-8 w-full"
             >
               All resources
+            </Link>
+            <Link
+              to="/faq"
+              onClick={() => setOpen(false)}
+              className="btn-outline mt-4 w-full"
+            >
+              FAQ
             </Link>
           </div>
         </div>

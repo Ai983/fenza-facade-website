@@ -76,6 +76,14 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                to="/faq"
+                className="tap-safe inline-block text-sm text-cream/60 transition-colors hover:text-gold"
+              >
+                FAQ
+              </Link>
+            </li>
           </ul>
         </div>
 

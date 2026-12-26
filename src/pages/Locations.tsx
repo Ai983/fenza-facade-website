@@ -9,23 +9,8 @@ import {
 } from "@/lib/location-index";
 import { imgUrl } from "@/lib/systems";
 import { buildBreadcrumb, buildFaqSchema, canonical } from "@/lib/seo";
+import { LOCATIONS_FAQS } from "@/lib/page-faqs";
 
-const FAQS = [
-  {
-    question: "Which cities does Fenza Facade Engineering work in?",
-    answer: `Fenza takes on facade projects across India, including ${SERVED_SENTENCE}. Every facade is engineered and fabricated on Fenza's own aluminium line in Gurugram, Haryana.`,
-  },
-  {
-    question: "Does Fenza have offices in other cities?",
-    answer:
-      "Fenza works from its facility in Gurugram, Haryana. Projects in other cities are engineered and fabricated there, and the site visit, delivery and installation are planned with the client for each project.",
-  },
-  {
-    question: "Can Fenza take on a project in a city that is not listed?",
-    answer:
-      "Yes. The listed cities are where we focus, not a limit. Send the project location and drawings through the enquiry form and we will confirm how we can deliver it.",
-  },
-];
 
 export default function Locations() {
   const itemList = {
@@ -53,7 +38,7 @@ export default function Locations() {
             { name: "Locations", path: "/locations" },
           ]),
           itemList,
-          buildFaqSchema(FAQS),
+          buildFaqSchema(LOCATIONS_FAQS),
         ]}
       />
 
@@ -130,7 +115,7 @@ export default function Locations() {
           </div>
           <div className="lg:col-span-8">
             <dl className="divide-y divide-cream/10">
-              {FAQS.map((f, i) => (
+              {LOCATIONS_FAQS.map((f, i) => (
                 <Reveal key={f.question} delay={i * 60}>
                   <div className="py-6 first:pt-0">
                     <dt className="font-display text-xl text-cream">{f.question}</dt>

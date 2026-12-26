@@ -186,7 +186,18 @@ interface CalcLayoutProps {
   /** Plain text sent with the enquiry. */
   context: string;
   onReset: () => void;
+  /** Wording for tools that are not quantity estimates (e.g. the unit converter). Defaults suit the calculators. */
+  copy?: Partial<typeof DEFAULT_COPY>;
 }
+
+const DEFAULT_COPY = {
+  note: CALCULATORS_NOTE,
+  cta: "Discuss these figures",
+  heading: "Turn the estimate into",
+  accent: "real numbers.",
+  lead: "Send us the drawings or a short brief. Your calculator inputs and results go with your message, so we start from where you are.",
+  contextNote: "Your calculator inputs and results are added to this message.",
+};
 
 /**
  * The tool, then how it was worked out and what it leaves out, then a prefilled enquiry.
@@ -203,7 +214,9 @@ export function CalcLayout({
   method,
   context,
   onReset,
+  copy: copyIn,
 }: CalcLayoutProps) {
+  const copy = { ...DEFAULT_COPY, ...copyIn };
   return (
     <>
       <section className="bg-ink py-16 md:py-24">
@@ -250,7 +263,7 @@ export function CalcLayout({
                       </p>
                     )}
                     <a href="#enquire" className="btn-gold mt-7 w-full">
-                      Discuss these figures
+                      {copy.cta}
                     </a>
                   </>
                 ) : (
@@ -259,7 +272,7 @@ export function CalcLayout({
                   </p>
                 )}
               </div>
-              <p className="mt-4 text-xs leading-relaxed text-cream/45">{CALCULATORS_NOTE}</p>
+              <p className="mt-4 text-xs leading-relaxed text-cream/45">{copy.note}</p>
             </aside>
           </div>
         </div>
@@ -308,11 +321,10 @@ export function CalcLayout({
           <div className="lg:col-span-5">
             <span className="eyebrow">Next step</span>
             <h2 className="mt-4 font-display text-[clamp(2rem,3.6vw,3rem)] text-cream">
-              Turn the estimate into <span className="italic text-gold-soft">real numbers.</span>
+              {copy.heading} <span className="italic text-gold-soft">{copy.accent}</span>
             </h2>
             <p className="mt-6 max-w-md text-pretty leading-relaxed text-cream/70">
-              Send us the drawings or a short brief. Your calculator inputs and results go with
-              your message, so we start from where you are.
+              {copy.lead}
             </p>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-cream/55">
               Have more to tell us?{" "}
@@ -325,7 +337,7 @@ export function CalcLayout({
               <div className="rounded-xl border border-cream/10 bg-cream/[0.03] p-6 md:p-8">
                 <EnquiryForm
                   context={valid ? context : undefined}
-                  contextNote="Your calculator inputs and results are added to this message."
+                  contextNote={copy.contextNote}
                 />
               </div>
             </Reveal>

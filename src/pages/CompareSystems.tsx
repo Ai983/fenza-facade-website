@@ -4,31 +4,13 @@ import Seo from "@/components/Seo";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
 import { buildBreadcrumb } from "@/lib/seo";
-import { INDICATIVE_NOTE, SYSTEMS, imgUrl, type SystemFamily } from "@/lib/systems";
+import { INDICATIVE_NOTE, SYSTEMS } from "@/lib/systems";
+import { CompareRows, SystemHead, buildRows } from "@/components/CompareTable";
+import { COMPARE_PAIRS, pairPath } from "@/lib/compare-pairs";
 
 const DEFAULT_A = "curtain-wall";
 const DEFAULT_B = "structural-glazing";
 const bySlug = (slug: string | null) => SYSTEMS.find((s) => s.slug === slug);
-
-interface Row {
-  label: string;
-  a: string;
-  b: string;
-}
-
-/** Rows to compare: the basics, then every spec label either system has (blank where only one does). */
-const buildRows = (a: SystemFamily, b: SystemFamily): Row[] => {
-  const spec = (s: SystemFamily, label: string) => s.specs.find((x) => x.label === label)?.value ?? "Not listed";
-  const labels: string[] = [];
-  for (const s of [a, b]) for (const x of s.specs) if (!labels.includes(x.label)) labels.push(x.label);
-  return [
-    { label: "Category", a: a.category, b: b.category },
-    { label: "In short", a: a.summary, b: b.summary },
-    { label: "Typical data", a: a.typical, b: b.typical },
-    { label: "Variants", a: a.variants.join(", "), b: b.variants.join(", ") },
-    ...labels.map((l) => ({ label: l, a: spec(a, l), b: spec(b, l) })),
-  ];
-};
 
 const Picker = ({ which, value, onChange }: { which: "a" | "b"; value: string; onChange: (slug: string) => void }) => (
   <label className="block">
@@ -46,26 +28,6 @@ const Picker = ({ which, value, onChange }: { which: "a" | "b"; value: string; o
     </select>
   </label>
 );
-
-const Head = ({ s }: { s: SystemFamily }) => (
-  <div>
-    <div className="aspect-[4/3] overflow-hidden rounded-lg border border-cream/10 bg-ink-soft">
-      <img
-        src={imgUrl(s.hero)}
-        alt={`${s.name} system`}
-        loading="lazy"
-        className="h-full w-full object-cover"
-      />
-    </div>
-    <Link
-      to={`/systems/${s.slug}`}
-      className="mt-4 inline-block font-display text-2xl text-cream transition-colors hover:text-gold md:text-3xl"
-    >
-      {s.name} →
-    </Link>
-  </div>
-);
-
 
 /**
  * /compare-systems: pick any two system families and read them side by side. The server renders the
@@ -144,44 +106,36 @@ export default function CompareSystems() {
             )}
 
             <div className="mt-10 grid grid-cols-2 gap-5 md:gap-8">
-              <Head s={sa} />
-              <Head s={sb} />
+              <SystemHead s={sa} />
+              <SystemHead s={sb} />
             </div>
 
-            <div className="mt-10 border-t border-cream/10">
-              {rows.map((r) => (
-                <div key={r.label} className="border-b border-cream/10 py-6">
-                  <h2 className="text-[0.7rem] font-semibold uppercase tracking-wide2 text-sand">
-                    {r.label}
-                  </h2>
-                  <div className="mt-3 grid grid-cols-2 gap-5 md:gap-8">
-                    <p
-                      className={
-                        r.a === "Not listed"
-                          ? "text-sm text-cream/35"
-                          : "text-pretty text-[0.95rem] leading-relaxed text-cream/85"
-                      }
-                    >
-                      {r.a}
-                    </p>
-                    <p
-                      className={
-                        r.b === "Not listed"
-                          ? "text-sm text-cream/35"
-                          : "text-pretty text-[0.95rem] leading-relaxed text-cream/85"
-                      }
-                    >
-                      {r.b}
-                    </p>
-                  </div>
-                </div>
-              ))}
+            <div className="mt-10">
+              <CompareRows rows={rows} />
             </div>
 
             <Reveal>
               <p className="mt-10 text-xs leading-relaxed text-cream/45">{INDICATIVE_NOTE}</p>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-cream/10 bg-ink py-16 md:py-20">
+        <div className="container-content max-w-5xl">
+          <h2 className="font-display text-3xl text-cream md:text-4xl">Popular comparisons</h2>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            {COMPARE_PAIRS.map((p) => (
+              <li key={pairPath(p)}>
+                <Link
+                  to={pairPath(p)}
+                  className="block rounded-lg border border-cream/10 px-5 py-4 text-cream/80 transition-colors hover:border-gold/40 hover:text-gold"
+                >
+                  {p.title} →
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

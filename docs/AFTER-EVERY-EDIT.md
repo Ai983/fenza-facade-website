@@ -298,6 +298,36 @@ appears only in the meta description and llms.txt. Rules set by the company:
   Leads arrive in the CRM as "Fenza website · Quotation request" (`api/enquiry.ts`, checked before the city rule
   because the RFQ also sends the visitor's city) with the full RFQ in the notes.
 
+## 6f. FAQ hub, comparison pages and the extra tools (2026-12-26)
+
+Added after reviewing what drives reach on other facade/fit-out sites, under the same rules as the
+quotation request: only content already on the site or public facts, nothing needing company approval.
+- **`/faq`** shows the FAQ lists that pages already carry: `src/lib/page-faqs.ts` (Home, Testing, Sectors,
+  Quality & Safety, Locations: moved there unchanged), `SYSTEMS[].faqs`, the calculators' `faq` and
+  `RFQ_FAQ`. Edit an answer at its source; the hub follows. **No FAQPage markup on /faq** (Google wants one
+  instance; the source pages keep theirs). Loaded on demand (`pages/FaqRoute.tsx`).
+- **`/compare/<a>-vs-<b>`**: fixed comparison pages from `src/lib/compare-pairs.ts` (add a pair there; title
+  43 characters or less, no "&"). The table is `components/CompareTable.tsx`, shared with `/compare-systems`.
+- **Sealant quantity** and **facade unit converter** joined the calculators (`calculator-index.ts`,
+  `calculators.ts`). Converter factors are derived from exact unit definitions; do not replace them with
+  rounded constants.
+- Note: Home's `HOME_FAQS` are in Home's FAQPage markup but not shown on Home itself (pre-existing);
+  they are visible on /faq.
+
+## 6g. Internal and external links (2026-12-26)
+
+- **External links go only to official sources the text already names**, kept in `src/lib/references.ts`
+  (ASTM E283/E331/E330, BIS and its National Building Code page, BEE, NIST SP 811; each checked to load
+  and to be the right page). They open in a new tab with `rel="noopener noreferrer"`. Do not link
+  suppliers, competitors or anything that reads as an endorsement. Re-check the URLs now and then:
+  standards bodies move pages.
+- Journal guides list "Standards mentioned in this guide" automatically when their text names one of
+  `STANDARD_REFS`, and "Tools for this topic" from `toolsFor()` (their `systems` + slug words). Add a tool
+  or a standard there once, and every matching guide links to it.
+- System pages show up to 6 Journal guides (`SHOWN` in `scripts/make-system-guides.mjs`).
+- Search value comes from links with descriptive text between related pages, not from hashtags (Google
+  ignores them) or from renaming slugs (that resets pages Google already knows).
+
 ## 7. After deploying (Vercel builds from the GitHub `main` branch)
 
 - [ ] Vercel build finished green; open the deployment and click through.

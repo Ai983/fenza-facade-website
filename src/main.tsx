@@ -6,6 +6,7 @@ import { preloadJournal } from "./pages/JournalRoute";
 import { preloadLocation } from "./pages/LocationRoute";
 import { preloadCalculator } from "./pages/CalculatorRoute";
 import { preloadRfq } from "./pages/RfqRoute";
+import { preloadFaq } from "./pages/FaqRoute";
 import { captureAttribution } from "./lib/attribution";
 import "./index.css";
 
@@ -39,6 +40,10 @@ async function start() {
     // And the facade quotation request.
     if (window.location.pathname === "/facade-quotation") {
       await preloadRfq().catch(() => undefined);
+    }
+    // And the FAQ hub.
+    if (window.location.pathname === "/faq") {
+      await preloadFaq().catch(() => undefined);
     }
     hydrateRoot(root, tree);
   } else {

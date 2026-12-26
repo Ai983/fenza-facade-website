@@ -5,24 +5,8 @@ import PageHero from "@/components/PageHero";
 import { QUALITY_CHECKS, SAFETY_GROUPS } from "@/lib/content";
 import { imgUrl } from "@/lib/systems";
 import { buildBreadcrumb, buildFaqSchema } from "@/lib/seo";
+import { QUALITY_FAQS } from "@/lib/page-faqs";
 
-const FAQS = [
-  {
-    question: "How does Fenza Facade Engineering control facade quality?",
-    answer:
-      "Tolerance is held at the profile level: servo-driven cutting to ±0.1 mm, routed drainage and end-milled joints. Control is applied in four places — in-process checks at the machine, batch verification against the approved shop drawing, machine condition monitoring so tolerance does not drift across a run, and a sign-off before anything is despatched.",
-  },
-  {
-    question: "What safety measures does Fenza apply on site?",
-    answer:
-      "Safety is planned before work begins: management commitment and planning, risk assessment, safe work planning and permit to work. On site that becomes supervision and inspection, personal protective equipment, controlled work at height and controlled lifting and equipment use, supported by housekeeping and 5S, health and welfare, emergency preparedness and environmental protection.",
-  },
-  {
-    question: "Who installs Fenza facades?",
-    answer:
-      "Fenza Facade Engineering's own site teams. Erection follows fabrication and in-process inspection on Fenza's own line, and runs to the agreed programme rather than being subcontracted out.",
-  },
-];
 
 export default function QualitySafety() {
   return (
@@ -37,7 +21,7 @@ export default function QualitySafety() {
             { name: "Home", path: "/" },
             { name: "Quality & Safety", path: "/quality-safety" },
           ]),
-          buildFaqSchema(FAQS),
+          buildFaqSchema(QUALITY_FAQS),
         ]}
       />
 

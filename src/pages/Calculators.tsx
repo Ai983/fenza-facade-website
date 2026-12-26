@@ -12,7 +12,7 @@ export default function Calculators() {
     <>
       <Seo
         title="Facade Calculators: Glazing and Cladding"
-        description="Free facade calculators: glazed area and window-to-wall ratio, glass pane weight, and cladding panels and sheets. Every step shown, no prices, no sign-up."
+        description="Free facade calculators: glazed area and window-to-wall ratio, glass weight, cladding sheets, sealant quantity and a unit converter. No prices, no sign-up."
         path="/calculators"
         image="/og/calculators.jpg"
         schema={[
@@ -32,7 +32,7 @@ export default function Calculators() {
             Facade calculators, <span className="italic text-gold-soft">every step shown.</span>
           </>
         }
-        intro="Quick, honest quantities for the early stage of a facade: how much glass, what it weighs, how many cladding sheets. No prices, no sign-up, and the working is on the page."
+        intro="Quick, honest quantities for the early stage of a facade: how much glass, what it weighs, how many cladding sheets, how much sealant, and unit conversions. No prices, no sign-up, and the working is on the page."
         breadcrumb={[
           { name: "Home", to: "/" },
           { name: "Calculators", to: "/calculators" },

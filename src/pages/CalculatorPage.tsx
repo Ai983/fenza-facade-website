@@ -7,6 +7,8 @@ import {
   CladdingCalculator,
   GlassWeightCalculator,
   GlazingCalculator,
+  SealantCalculator,
+  UnitConverter,
 } from "@/components/FacadeCalculators";
 import { CALCULATORS, CALCULATOR_BY_SLUG, type CalculatorSlug } from "@/lib/calculators";
 import { buildBreadcrumb, buildFaqSchema } from "@/lib/seo";
@@ -15,6 +17,8 @@ const TOOLS: Record<CalculatorSlug, () => JSX.Element> = {
   "facade-glazing": GlazingCalculator,
   "glass-weight": GlassWeightCalculator,
   "cladding-panels": CladdingCalculator,
+  "sealant-quantity": SealantCalculator,
+  "facade-unit-converter": UnitConverter,
 };
 
 /** /calculators/:slug: one facade calculator, its method, limits, FAQ and an enquiry. */
@@ -82,9 +86,15 @@ export default function CalculatorPage() {
               <ul className="mt-5 space-y-3">
                 {meta.related.map((l) => (
                   <li key={l.to}>
-                    <Link to={l.to} className="text-sm text-cream/70 transition-colors hover:text-gold">
-                      {l.label} →
-                    </Link>
+                    {/^https?:/.test(l.to) ? (
+                      <a href={l.to} target="_blank" rel="noopener noreferrer" className="text-sm text-cream/70 transition-colors hover:text-gold">
+                        {l.label} ↗
+                      </a>
+                    ) : (
+                      <Link to={l.to} className="text-sm text-cream/70 transition-colors hover:text-gold">
+                        {l.label} →
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

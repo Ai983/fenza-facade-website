@@ -9,6 +9,8 @@ import * as CalculatorPage from "./pages/CalculatorPage";
 import { setCalculatorModule } from "./pages/CalculatorRoute";
 import * as RfqPage from "./pages/RfqBuilder";
 import { setRfqModule } from "./pages/RfqRoute";
+import * as FaqPage from "./pages/Faq";
+import { setFaqModule } from "./pages/FaqRoute";
 
 // The Journal loads on demand in the browser, but the prerender renders it eagerly (see JournalRoute.tsx).
 setJournalModule(JournalPages);
@@ -18,6 +20,8 @@ setLocationModule(LocationPage);
 setCalculatorModule(CalculatorPage);
 // And the facade quotation request (see RfqRoute.tsx).
 setRfqModule(RfqPage);
+// And the FAQ hub (see FaqRoute.tsx).
+setFaqModule(FaqPage);
 
 export { getAllRoutes } from "./lib/routes";
 export { buildSitemapXml } from "./lib/sitemap";

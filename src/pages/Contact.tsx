@@ -58,6 +58,10 @@ export default function Contact() {
               <Link to="/facade-quotation" className="text-gold hover:text-gold-soft">Request a facade quotation</Link>:
               the form walks you through systems, drawings, performance, glass and programme.
             </p>
+            <p className="mt-3 text-sm leading-relaxed text-cream/55">
+              Have a quick question? See the{" "}
+              <Link to="/faq" className="text-gold hover:text-gold-soft">FAQ</Link>.
+            </p>
           </div>
 
           {/* Info */}

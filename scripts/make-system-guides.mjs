@@ -14,7 +14,7 @@ import url from "node:url";
 
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "src/lib/system-guides.ts");
-const SHOWN = 3;
+const SHOWN = 6; // two full rows of the 3-column grid on a system page
 
 const str = (src, key) => new RegExp(`\\b${key}:\\s*"((?:[^"\\\\]|\\\\.)*)"`).exec(src)?.[1];
 

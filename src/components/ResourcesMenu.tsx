@@ -175,12 +175,14 @@ export default function ResourcesMenu({ label, onOpenChange }: ResourcesMenuProp
               {RESOURCES_HEADING.lead}{" "}
               <span className="italic text-gold-soft">{RESOURCES_HEADING.accent}</span>
             </p>
-            <Link
-              to="/resources"
-              className="link-underline mt-6 text-xs font-semibold uppercase tracking-wide2"
-            >
-              All resources →
-            </Link>
+            <div className="mt-6 flex flex-col items-start gap-4">
+              <Link to="/resources" className="link-underline text-xs font-semibold uppercase tracking-wide2">
+                All resources →
+              </Link>
+              <Link to="/faq" className="link-underline text-xs font-semibold uppercase tracking-wide2">
+                FAQ →
+              </Link>
+            </div>
           </div>
 
           {/* Entries: as many as exist; the grid takes the room the spotlight

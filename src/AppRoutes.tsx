@@ -13,9 +13,11 @@ import Glossary from "@/pages/Glossary";
 import Testing from "@/pages/Testing";
 import SystemSelector from "@/pages/SystemSelector";
 import CompareSystems from "@/pages/CompareSystems";
+import ComparePair from "@/pages/ComparePair";
 import Calculators from "@/pages/Calculators";
 import CalculatorRoute from "@/pages/CalculatorRoute";
 import RfqRoute from "@/pages/RfqRoute";
+import FaqRoute from "@/pages/FaqRoute";
 import JournalRoute from "@/pages/JournalRoute";
 import Locations from "@/pages/Locations";
 import LocationRoute from "@/pages/LocationRoute";
@@ -38,9 +40,11 @@ const AppRoutes = () => (
     <Route path="/testing" element={<Testing />} />
     <Route path="/system-selector" element={<SystemSelector />} />
     <Route path="/compare-systems" element={<CompareSystems />} />
+    <Route path="/compare/:pair" element={<ComparePair />} />
     <Route path="/calculators" element={<Calculators />} />
     <Route path="/calculators/:slug" element={<CalculatorRoute />} />
     <Route path="/facade-quotation" element={<RfqRoute />} />
+    <Route path="/faq" element={<FaqRoute />} />
     <Route path="/journal" element={<JournalRoute page="index" />} />
     <Route path="/journal/topic/:topic" element={<JournalRoute page="topic" />} />
     <Route path="/journal/:slug" element={<JournalRoute page="article" />} />

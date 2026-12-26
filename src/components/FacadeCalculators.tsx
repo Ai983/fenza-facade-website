@@ -15,14 +15,21 @@ import {
   GLAZING_DEFAULTS,
   INTERLAYERS,
   MAKE_UPS,
+  QUANTITIES,
+  QUANTITY_BY_ID,
+  SEALANT_DEFAULTS,
   calcCladding,
   calcGlass,
   calcGlazing,
+  calcSealant,
+  convertAll,
   fmt,
+  fmtSig,
   glassLayers,
   type CladdingInput,
   type GlazingInput,
   type MakeUp,
+  type SealantInput,
 } from "@/lib/calculators";
 import { SITE_URL } from "@/lib/seo";
 
@@ -731,6 +738,195 @@ export function CladdingCalculator() {
       method={method}
       context={context}
       onReset={f.reset}
+    />
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 4. Sealant quantity
+
+const SEALANT_FIELDS: FieldSpec<keyof SealantInput>[] = [
+  { key: "width", label: "Joint width", unit: "mm", min: 0, above: true, max: 200, step: 1 },
+  { key: "depth", label: "Joint depth", unit: "mm", min: 0, above: true, max: 200, step: 1 },
+  {
+    key: "length",
+    label: "Total joint length",
+    unit: "m",
+    min: 0,
+    above: true,
+    step: 1,
+    hint: "All joints added together. The glazing calculator gives the glass edge length.",
+  },
+  {
+    key: "wastage",
+    label: "Wastage",
+    unit: "%",
+    min: 0,
+    max: 100,
+    step: 1,
+    hint: "Allowance for nozzles, tooling and part-used packs. The real figure is agreed per project.",
+  },
+  { key: "cartridge", label: "Cartridge size", unit: "ml", min: 0, above: true, step: 10, hint: "Use the volume printed on the pack." },
+  { key: "foil", label: "Foil pack size", unit: "ml", min: 0, above: true, step: 10, hint: "Use the volume printed on the pack." },
+];
+
+function JointFigure({ i }: { i: SealantInput }) {
+  // The joint section to scale (width × depth), between two panel edges.
+  const W = Math.max(i.width, 1);
+  const D = Math.max(i.depth, 1);
+  const pad = Math.max(W, D) * 0.6;
+  return (
+    <svg viewBox={`${-pad} ${-pad * 0.4} ${W + pad * 2} ${D + pad * 0.9}`} aria-hidden className="mx-auto block h-28 w-full max-w-xs">
+      <rect x={-pad} y={-pad * 0.4} width={pad} height={D + pad * 0.9} fill="rgba(243,238,227,0.12)" />
+      <rect x={W} y={-pad * 0.4} width={pad} height={D + pad * 0.9} fill="rgba(243,238,227,0.12)" />
+      <rect x="0" y="0" width={W} height={D} fill="rgba(198,161,91,0.45)" stroke={GOLD} strokeWidth="1" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
+export function SealantCalculator() {
+  const meta = CALCULATOR_BY_SLUG["sealant-quantity"];
+  const f = useCalcFields(SEALANT_DEFAULTS, SEALANT_FIELDS);
+  const i = f.values;
+  const r = calcSealant(i);
+
+  const rows = [
+    { label: "Per metre of joint", value: `${fmt(r.mlPerMetre)} ml` },
+    { label: "Net volume", value: `${fmt(r.netLitres, 2)} litres` },
+    { label: "With wastage", value: `${fmt(r.grossLitres, 2)} litres`, sub: `${fmt(i.wastage)}% added` },
+    { label: `${fmt(i.cartridge)} ml cartridges`, value: `${fmt(r.cartridges)}`, sub: `About ${fmt(r.metresPerCartridge, 1)} m each` },
+    { label: `${fmt(i.foil)} ml foil packs`, value: `${fmt(r.foils)}`, sub: `About ${fmt(r.metresPerFoil, 1)} m each` },
+  ];
+  const method = [
+    { label: "Sealant per metre", formula: `${fmt(i.width)} mm × ${fmt(i.depth)} mm = ${fmt(r.mlPerMetre)} ml per metre` },
+    { label: "Net volume", formula: `${fmt(r.mlPerMetre)} ml × ${fmt(i.length)} m ÷ 1,000 = ${fmt(r.netLitres, 2)} litres` },
+    { label: "With wastage", formula: `${fmt(r.netLitres, 2)} × ${fmt(1 + i.wastage / 100, 2)} = ${fmt(r.grossLitres, 2)} litres` },
+    { label: "Cartridges", formula: `${fmt(r.grossLitres * 1000)} ml ÷ ${fmt(i.cartridge)} ml, rounded up = ${fmt(r.cartridges)}` },
+    { label: "Foil packs", formula: `${fmt(r.grossLitres * 1000)} ml ÷ ${fmt(i.foil)} ml, rounded up = ${fmt(r.foils)}` },
+  ];
+  const context = [
+    contextHeader(meta.slug, meta.name),
+    `Inputs: joint ${fmt(i.width)} × ${fmt(i.depth)} mm, ${fmt(i.length)} m long, wastage ${fmt(i.wastage)}%.`,
+    `Results: ${fmt(r.grossLitres, 2)} litres; ${fmt(r.cartridges)} × ${fmt(i.cartridge)} ml cartridges or ${fmt(r.foils)} × ${fmt(i.foil)} ml foil packs.`,
+  ].join("\n");
+  const field = (s: FieldSpec<keyof SealantInput>) => (
+    <NumberField key={s.key} id={`sea-${s.key}`} spec={s} value={f.raw[s.key]} error={f.errors[s.key]} onChange={(v) => f.set(s.key, v)} />
+  );
+  return (
+    <CalcLayout
+      meta={meta}
+      valid={f.valid}
+      inputs={
+        <>
+          <FieldGroup title="The joint">{SEALANT_FIELDS.slice(0, 3).map(field)}</FieldGroup>
+          <FieldGroup title="Assumptions" note="Edit these to match your supplier and site.">
+            {SEALANT_FIELDS.slice(3).map(field)}
+          </FieldGroup>
+        </>
+      }
+      figure={<JointFigure i={i} />}
+      headline={{ label: "Sealant needed", value: fmt(r.grossLitres, 2), unit: "litres" }}
+      rows={rows}
+      method={method}
+      context={context}
+      onReset={f.reset}
+    />
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 5. Unit converter
+
+export function UnitConverter() {
+  const meta = CALCULATOR_BY_SLUG["facade-unit-converter"];
+  const [qid, setQid] = useState("pressure");
+  const q = QUANTITY_BY_ID[qid];
+  const [from, setFrom] = useState(q.units[0].id);
+  const [raw, setRaw] = useState("1");
+  const n = Number(raw.trim());
+  const valid = raw.trim() !== "" && Number.isFinite(n) && (q.affine || n >= 0);
+  const unitFrom = q.units.find((u) => u.id === from) ?? q.units[0];
+  const all = valid ? convertAll(q, unitFrom.id, n) : [];
+  const others = all.filter((x) => x.unit.id !== unitFrom.id);
+  const pick = (id: string) => {
+    setQid(id);
+    setFrom(QUANTITY_BY_ID[id].units[0].id);
+  };
+
+  const rows = others.map((x) => ({ label: x.unit.label, value: fmtSig(x.value) }));
+  const method = q.affine
+    ? [
+        { label: "°C to °F", formula: "°F = °C × 9 ÷ 5 + 32" },
+        { label: "°F to °C", formula: "°C = (°F − 32) × 5 ÷ 9" },
+      ]
+    : q.units
+        .filter((u) => u.id !== unitFrom.id)
+        .map((u) => ({ label: `${unitFrom.label} to ${u.label}`, formula: `1 ${unitFrom.label} = ${fmtSig(unitFrom.factor / u.factor)} ${u.label}` }));
+  const context = [
+    contextHeader(meta.slug, meta.name),
+    `${q.label}: ${raw.trim()} ${unitFrom.label} = ${others.map((x) => `${fmtSig(x.value)} ${x.unit.label}`).join(", ")}.`,
+  ].join("\n");
+
+  return (
+    <CalcLayout
+      meta={meta}
+      valid={valid}
+      inputs={
+        <>
+          <fieldset className="rounded-lg border border-cream/10 p-5 md:p-6">
+            <legend className="px-2 font-display text-xl text-cream">What are you converting?</legend>
+            <div role="group" aria-label="Quantity" className="flex flex-wrap gap-2">
+              {QUANTITIES.map((x) => (
+                <button
+                  key={x.id}
+                  type="button"
+                  aria-pressed={qid === x.id}
+                  onClick={() => pick(x.id)}
+                  className={
+                    qid === x.id
+                      ? "rounded-full border border-gold bg-gold px-4 py-2.5 text-sm text-ink"
+                      : "rounded-full border border-cream/20 px-4 py-2.5 text-sm text-cream/75 transition-colors hover:border-gold hover:text-gold"
+                  }
+                >
+                  {x.label}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <FieldGroup title="Value">
+            <NumberField
+              id="conv-value"
+              spec={{ key: "value", label: "Value", min: q.affine ? -1e9 : 0, hint: q.affine ? undefined : "Enter a positive number." }}
+              value={raw}
+              error={valid ? undefined : "Enter a number."}
+              onChange={setRaw}
+            />
+            <SelectField
+              id="conv-from"
+              label="Unit"
+              value={unitFrom.id}
+              onChange={setFrom}
+              options={q.units.map((u) => ({ value: u.id, label: u.label }))}
+            />
+          </FieldGroup>
+        </>
+      }
+      headline={{ label: `${raw.trim() || "–"} ${unitFrom.label} =`, value: others[0] ? fmtSig(others[0].value) : "–", unit: others[0]?.unit.label }}
+      rows={rows.slice(1)}
+      method={method}
+      context={context}
+      onReset={() => {
+        pick("pressure");
+        setRaw("1");
+      }}
+      copy={{
+        note: "Conversions use the exact definitions of each unit; results are rounded for display.",
+        cta: "Ask us about a facade",
+        heading: "A question about",
+        accent: "your facade?",
+        lead: "Send us a message or a short brief. The conversion you made goes with it, so we see what you were working on.",
+        contextNote: "The conversion you made is added to this message.",
+      }}
     />
   );
 }

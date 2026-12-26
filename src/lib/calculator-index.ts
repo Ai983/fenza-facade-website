@@ -6,7 +6,12 @@
 // ADDING A CALCULATOR: an entry here, its details in DETAILS in calculators.ts (the type
 // system insists), and its tool in TOOLS in pages/CalculatorPage.tsx.
 
-export type CalculatorSlug = "facade-glazing" | "glass-weight" | "cladding-panels";
+export type CalculatorSlug =
+  | "facade-glazing"
+  | "glass-weight"
+  | "cladding-panels"
+  | "sealant-quantity"
+  | "facade-unit-converter";
 
 export interface CalculatorCard {
   slug: CalculatorSlug;
@@ -46,6 +51,22 @@ export const CALCULATOR_INDEX: CalculatorCard[] = [
     outputs: ["Panel count", "Blanks per sheet", "Sheets to order", "Sheet yield"],
     hero: "calc-cladding-hero",
     card: "calc-cladding-card",
+  },
+  {
+    slug: "sealant-quantity",
+    name: "Sealant quantity calculator",
+    blurb: "Litres of sealant for a joint, metres per cartridge, and packs to order.",
+    outputs: ["Litres needed", "Metres per cartridge", "Cartridges", "Foil packs"],
+    hero: "j-sealant-hero",
+    card: "j-sealants-and-gaskets-in-facades",
+  },
+  {
+    slug: "facade-unit-converter",
+    name: "Facade unit converter",
+    blurb: "U-value, R-value, wind pressure and speed, area, length, weight and temperature.",
+    outputs: ["U-value and R-value", "kPa, Pa, psf, psi", "m², ft², mm, inch", "°C and °F"],
+    hero: "j-uval-hero",
+    card: "j-u-values-for-facades-what-the-number-includes",
   },
 ];
 
