@@ -6,6 +6,7 @@ import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
 import { buildBreadcrumb } from "@/lib/seo";
 import { ENQUIRY_ENDPOINT } from "@/lib/site";
+import { trackLead } from "@/lib/analytics";
 import { getAttribution } from "@/lib/attribution";
 
 const CATALOGUE_URL = "/downloads/fenza-product-catalogue.html";
@@ -42,6 +43,7 @@ function CatalogueGate() {
           body: JSON.stringify(lead),
         });
         if (!res.ok) console.error(`Catalogue lead not recorded: HTTP ${res.status}`);
+        else trackLead("catalogue");
       } catch (err) {
         // Non-blocking: they still get the catalogue. The server logs its own failures.
         console.error("Catalogue lead not recorded", err);

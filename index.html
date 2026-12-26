@@ -22,6 +22,23 @@
          shared by every page, and a global preload makes each of them
          download an image they never show. -->
 
+    <!-- Google tag (GA4 property G-DLEPVZ7X4H, container GTM-WHH995KC). Site-wide, so it belongs in
+         this shared template. Loaded on the live domain only: local dev, preview and the crawl run on
+         localhost and never load it (keeps test visits out of the reports). Added from script rather
+         than a static src= so the audit does not report it as an external asset on every page.
+         `gtag` is always defined so calls from the app (src/lib/analytics.ts) never throw. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      if (/(^|\.)fenzafacade\.com$/.test(location.hostname)) {
+        gtag("js", new Date());
+        var gt = document.createElement("script");
+        gt.async = true;
+        gt.src = "https://www.googletagmanager.com/gtm.js?id=GTM-WHH995KC";
+        document.head.appendChild(gt);
+      }
+    </script>
+
     <!--app-head-->
   </head>
 

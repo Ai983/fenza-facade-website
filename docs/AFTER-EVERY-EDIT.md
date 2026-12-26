@@ -377,6 +377,14 @@ the copy is next reviewed; do not add new long ones.
   The visitor sees success if step 1 or 2 worked; if both fail they see the error message.
   Failures are in Vercel > fenza-facade-website > Logs (search "[enquiry]"). The old
   `VITE_ENQUIRY_ENDPOINT` variable is no longer read.
+- **Google Analytics (2026-12-26).** GA4 property `G-DLEPVZ7X4H` in its own account "Fenza Facade
+  Engineering" (login ai@hagerstone.com, separate from the Hagerstone account), loaded through the Google
+  tag container `GTM-WHH995KC` from `index.html`, **on fenzafacade.com only** (localhost dev, preview and
+  the crawl never load it). Enhanced measurement counts page changes in this single-page app. Forms send
+  the GA4 event `generate_lead` (`form_name`: enquiry / quotation_request / calculator / catalogue) only
+  after a real send, via `src/lib/analytics.ts`; never send personal data through it. Mark
+  `generate_lead` as a Key event in GA Admin. The tag's "user-provided data collection" (auto-detects
+  emails/phones in forms) is a company decision; see the privacy note if it stays on.
 - Company registrations (CIN, GSTIN, PAN) show "to be added".
 - Engineering review of technical copy (glossary definitions, anatomy captions, machine captions,
   and the **Testing page** at `/testing`: test descriptions, order and the `STANDARDS_TABLE`).

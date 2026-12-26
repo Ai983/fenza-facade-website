@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import clsx from "clsx";
 import { ENQUIRY_ENDPOINT, CONTACT } from "@/lib/site";
 import { getAttribution } from "@/lib/attribution";
+import { leadFormFor, trackLead } from "@/lib/analytics";
 
 interface EnquiryFormProps {
   /** Carries the system context for enquiries from a system page. */
@@ -84,6 +85,7 @@ export default function EnquiryForm({
         });
         if (!res.ok) throw new Error(`Request failed: ${res.status}`);
         setStatus("sent");
+        trackLead(leadFormFor(window.location.pathname));
         form.reset();
       } else if (sendOnly) {
         throw new Error("No enquiry endpoint here (local build)");
